@@ -1,0 +1,1986 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PARFUMEUIZ | Luxury Perfume Experience</title>
+    
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Flaticon Uicons -->
+    <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.1.0/uicons-regular-rounded/css/uicons-regular-rounded.css'>
+
+    <style>
+        /* ================= CSS VARIABLES ================= */
+        :root {
+            --bg-color: #000000;
+            --primary-accent: #ffff00;
+            --text-main: #ffffff;
+            --text-secondary: #cfcfcf;
+            --card-bg: #111111;
+            --border-accent: rgba(255, 255, 0, 0.15);
+            --shadow-accent: rgba(255, 255, 0, 0.08);
+            --glass-bg: rgba(17, 17, 17, 0.6);
+            --transition-smooth: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* ================= RESET & BASE ================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        body.modal-open {
+            overflow: hidden;
+        }
+
+        /* Scrollbar custom */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-accent);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* ================= GLOBAL UTILITIES ================= */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-accent {
+            color: var(--primary-accent);
+        }
+
+        .heading-lg {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 600;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .heading-md {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-inline: auto;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 32px;
+            border-radius: 4px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 500;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid transparent;
+        }
+
+        .btn-primary {
+            background: var(--text-main);
+            color: var(--bg-color);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-accent);
+            box-shadow: 0 0 20px var(--shadow-accent);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary-accent);
+            color: var(--primary-accent);
+            background: rgba(255, 255, 0, 0.05);
+        }
+
+        /* Reveal Animation Classes */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ================= EFFECTS ================= */
+        /* Scroll Progress */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: var(--primary-accent);
+            z-index: 9999;
+            box-shadow: 0 0 10px var(--primary-accent);
+            transition: width 0.1s ease;
+        }
+
+        /* Cursor Glow */
+        #cursor-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255,255,0,0.05) 0%, transparent 70%);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 9998;
+            mix-blend-mode: screen;
+            transition: background 0.3s ease;
+        }
+
+        /* Loading */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-color);
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease;
+        }
+        
+        .loader-logo {
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: 5px;
+            margin-bottom: 20px;
+            color: var(--primary-accent);
+            animation: pulse 2s infinite;
+        }
+
+        .loader-bar {
+            width: 200px;
+            height: 2px;
+            background: rgba(255,255,255,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .loader-progress {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            background: var(--primary-accent);
+            width: 0%;
+            animation: loadProgress 1.5s ease forwards;
+        }
+
+        @keyframes loadProgress {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; text-shadow: 0 0 10px transparent; }
+            50% { opacity: 1; text-shadow: 0 0 20px rgba(255,255,0,0.5); }
+        }
+
+        /* ================= NAVBAR ================= */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 0;
+            z-index: 100;
+            transition: var(--transition-smooth);
+        }
+
+        header.scrolled {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding: 15px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: var(--text-main);
+        }
+
+        .logo span {
+            color: var(--primary-accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--primary-accent);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-accent);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* ================= HERO SECTION ================= */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Smoke Effect */
+        .hero-smoke {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 70% 50%, rgba(255,255,255,0.03) 0%, transparent 60%);
+            filter: blur(40px);
+            z-index: 0;
+            animation: breathe 10s infinite alternate ease-in-out;
+        }
+
+        @keyframes breathe {
+            0% { transform: scale(1); opacity: 0.5; }
+            100% { transform: scale(1.2); opacity: 1; }
+        }
+
+        #particles {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+            align-items: center;
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin: 0 auto 40px auto;
+            font-weight: 300;
+            max-width: 80%;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        /* Hilangkan sisa CSS gambar yang tidak terpakai agar lebih bersih */
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            z-index: 2;
+            opacity: 0.6;
+        }
+
+        .mouse {
+            width: 26px;
+            height: 40px;
+            border: 2px solid var(--text-main);
+            border-radius: 20px;
+            position: relative;
+        }
+
+        .wheel {
+            width: 4px;
+            height: 8px;
+            background: var(--primary-accent);
+            border-radius: 2px;
+            position: absolute;
+            top: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: scroll 2s infinite;
+        }
+
+        @keyframes scroll {
+            0% { top: 6px; opacity: 1; }
+            100% { top: 20px; opacity: 0; }
+        }
+
+        /* ================= BRAND EXPERIENCE ================= */
+        .experience-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .exp-image {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .exp-image img {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+            transition: transform 1s ease;
+        }
+
+        .exp-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .exp-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.8);
+        }
+
+        .exp-text .line {
+            width: 80px;
+            height: 2px;
+            background: var(--primary-accent);
+            margin-bottom: 30px;
+        }
+
+        .exp-text p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        /* ================= FEATURED COLLECTION ================= */
+        .collection-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 8px;
+            padding: 0;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--border-accent);
+            box-shadow: 0 15px 30px var(--shadow-accent);
+        }
+
+        .product-img-wrapper {
+            position: relative;
+            width: 100%;
+            height: 250px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            background: #161616;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .product-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-smooth);
+        }
+
+        .product-card:hover .product-img-wrapper img {
+            transform: scale(1.1);
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 40%;
+            left: 50%;
+            width: 150px;
+            height: 150px;
+            background: var(--primary-accent);
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0;
+            transform: translate(-50%, -50%);
+            transition: var(--transition-smooth);
+            z-index: 0;
+        }
+
+        .product-card:hover::before {
+            opacity: 0.1;
+        }
+
+        .product-info {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 20px 15px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        .p-cat {
+            font-size: 0.8rem;
+            color: var(--primary-accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        .p-name {
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .p-rating {
+            color: #ffd700;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .p-price {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--text-secondary);
+        }
+
+        .btn-card {
+            width: 100%;
+            padding: 10px;
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.2);
+            color: var(--text-main);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            font-family: inherit;
+        }
+
+        .product-card:hover .btn-card {
+            background: var(--text-main);
+            color: var(--bg-color);
+        }
+
+        /* ================= POPUP MODAL ================= */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition-smooth);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: var(--bg-color);
+            border: 1px solid var(--border-accent);
+            border-radius: 12px;
+            width: 90%;
+            max-width: 900px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            transform: scale(0.95);
+            transition: var(--transition-smooth);
+            box-shadow: 0 20px 50px var(--shadow-accent);
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 10;
+            transition: color 0.3s ease;
+        }
+
+        .close-modal:hover {
+            color: var(--primary-accent);
+        }
+
+        .modal-img-sec {
+            background: #0a0a0a;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-right: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .modal-img-sec img {
+            max-height: 400px;
+            object-fit: contain;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));
+        }
+
+        .modal-info-sec {
+            padding: 40px;
+        }
+
+        .m-title {
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+
+        .m-desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .m-notes {
+            background: var(--card-bg);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .note-item {
+            display: flex;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+        .note-item:last-child { margin-bottom: 0; }
+        .note-label { width: 100px; color: var(--primary-accent); font-weight: 500;}
+        .note-val { color: var(--text-secondary); }
+
+        .m-price {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,0,0.3), transparent);
+            margin: 25px 0;
+        }
+
+        .marketplace-title {
+            text-align: center;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            color: var(--text-secondary);
+        }
+
+        .mp-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn-mp {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            color: #fff;
+            font-weight: 600;
+            transition: var(--transition-smooth);
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn-mp .mp-text { display: flex; flex-direction: column; align-items: flex-start; }
+        .btn-mp .mp-title { font-size: 1.1rem; }
+        .btn-mp .mp-sub { font-size: 0.75rem; opacity: 0.8; font-weight: 400; }
+
+        .btn-shopee { background: linear-gradient(to right, #f53d2d, #ff6b00); }
+        .btn-shopee:hover { box-shadow: 0 5px 20px rgba(245, 61, 45, 0.4); transform: translateY(-2px); }
+
+        .btn-tokped { background: linear-gradient(to right, #03ac0e, #42b549); }
+        .btn-tokped:hover { box-shadow: 0 5px 20px rgba(3, 172, 14, 0.4); transform: translateY(-2px); }
+
+        .btn-wa { background: linear-gradient(to right, #128c7e, #25d366); }
+        .btn-wa:hover { box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4); transform: translateY(-2px); }
+
+        .btn-mp svg { width: 28px; height: 28px; fill: currentColor; }
+
+        /* ================= WHY US ================= */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            padding: 40px 30px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.03);
+            transition: var(--transition-smooth);
+        }
+
+        .feature-card:hover {
+            border-color: var(--border-accent);
+            transform: translateY(-10px);
+            background: linear-gradient(to bottom, var(--card-bg), #1a1a1a);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary-accent);
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* ================= BEST SELLER ================= */
+        .best-seller-sec {
+            background: radial-gradient(circle at center, #111 0%, #000 100%);
+            border-top: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .bs-grid {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .bs-card {
+            background: var(--bg-color);
+            border-radius: 8px;
+            padding: 0;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.05);
+            width: 320px;
+            transition: var(--transition-smooth);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .bs-card.center-card {
+            transform: scale(1.08);
+            border-color: var(--border-accent);
+            box-shadow: 0 20px 40px var(--shadow-accent);
+            position: relative;
+            z-index: 2;
+        }
+
+        .bs-badge {
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary-accent);
+            color: var(--bg-color);
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 15px var(--shadow-accent);
+            z-index: 10;
+        }
+
+        .bs-img-wrapper {
+            position: relative;
+            width: 100%;
+            height: 260px;
+            background: #161616;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            overflow: hidden;
+        }
+
+        .bs-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-smooth);
+        }
+
+        .bs-card:hover .bs-img-wrapper img {
+            transform: scale(1.1);
+        }
+
+        .bs-card.center-card .bs-img-wrapper {
+            height: 290px;
+        }
+
+        .bs-info {
+            padding: 25px 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .bs-info h3 {
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        /* ================= TESTIMONIALS ================= */
+        .testi-slider {
+            overflow: hidden;
+            padding: 20px 0;
+            position: relative;
+            /* Efek fade halus di ujung kiri dan kanan */
+            -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+            mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+        }
+
+        .testi-track {
+            display: flex;
+            gap: 30px;
+            width: max-content;
+            animation: scroll-marquee 25s linear infinite;
+        }
+
+        .testi-track:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes scroll-marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(-50% - 15px)); }
+        }
+
+        .testi-card {
+            min-width: 300px;
+            max-width: 300px;
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .stars { color: #ffd700; margin-bottom: 15px; font-size: 0.9rem;}
+        
+        .testi-text {
+            font-style: italic;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #333;
+            object-fit: cover;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        .user-role {
+            font-size: 0.8rem;
+            color: var(--primary-accent);
+        }
+
+        /* ================= FAQ ================= */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+        }
+
+        .faq-item.active {
+            border-color: var(--border-accent);
+            box-shadow: 0 5px 15px var(--shadow-accent);
+        }
+
+        .faq-question {
+            padding: 20px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+
+        .faq-icon {
+            width: 20px;
+            height: 20px;
+            position: relative;
+        }
+
+        .faq-icon::before, .faq-icon::after {
+            content: '';
+            position: absolute;
+            background: var(--text-main);
+            transition: var(--transition-smooth);
+        }
+
+        .faq-icon::before { top: 9px; left: 0; width: 20px; height: 2px; }
+        .faq-icon::after { top: 0; left: 9px; width: 2px; height: 20px; }
+
+        .faq-item.active .faq-icon::after { transform: rotate(90deg); opacity: 0; }
+        .faq-item.active .faq-icon::before { background: var(--primary-accent); }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            padding: 0 25px;
+            color: var(--text-secondary);
+        }
+
+        .faq-item.active .faq-answer {
+            padding-bottom: 20px;
+        }
+
+        /* ================= CONTACT ================= */
+        .contact-showcase {
+            display: flex;
+            flex-direction: row;
+            background: var(--card-bg);
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.05);
+            margin-top: 40px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            overflow: hidden;
+        }
+
+        .contact-left {
+            width: 50%;
+            position: relative;
+            min-height: 550px;
+        }
+
+        .contact-left iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            filter: grayscale(100%) invert(92%) contrast(83%);
+            transition: var(--transition-smooth);
+        }
+
+        .contact-left:hover iframe {
+            filter: grayscale(80%) invert(92%) contrast(83%);
+        }
+
+        .contact-floating-info {
+            position: absolute;
+            bottom: 30px;
+            left: 30px;
+            right: 30px;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 0, 0.15);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            align-items: flex-start;
+        }
+        .contact-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .contact-icon {
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            width: 35px;
+            height: 35px;
+            background: rgba(255,255,0,0.05);
+            border: 1px solid var(--border-accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-accent);
+        }
+
+        .contact-text h4 {
+            font-size: 1rem;
+            margin-bottom: 3px;
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        .contact-text p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+
+        .contact-right {
+            width: 50%;
+            padding: 60px 50px;
+            background: linear-gradient(135deg, #0a0a0a 0%, #050505 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .contact-form-luxury .form-group {
+            position: relative;
+            margin-bottom: 35px;
+        }
+
+        .contact-form-luxury .form-control {
+            width: 100%;
+            padding: 10px 0;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition-smooth);
+            border-radius: 0;
+        }
+
+        .contact-form-luxury .form-control:focus {
+            outline: none;
+            border-color: var(--primary-accent);
+            box-shadow: 0 10px 10px -10px rgba(255,255,0,0.3);
+        }
+
+        .contact-form-luxury .form-label {
+            position: absolute;
+            top: 10px;
+            left: 0;
+            color: var(--text-secondary);
+            font-size: 1rem;
+            pointer-events: none;
+            transition: var(--transition-smooth);
+        }
+
+        /* Animasi Label saat input di klik atau sudah diisi */
+        .contact-form-luxury .form-control:focus ~ .form-label,
+        .contact-form-luxury .form-control:not(:placeholder-shown) ~ .form-label {
+            top: -20px;
+            font-size: 0.75rem;
+            color: var(--primary-accent);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        .contact-form-luxury textarea.form-control {
+            min-height: 60px;
+            resize: none;
+        }
+
+        /* ================= CTA ================= */
+        .cta-sec {
+            background: linear-gradient(180deg, var(--bg-color) 0%, #1a1a00 100%);
+            text-align: center;
+            padding: 120px 0;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* ================= FOOTER ================= */
+        footer {
+            background: #050505;
+            padding: 80px 0 30px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: inline-block;
+            letter-spacing: 2px;
+        }
+        .footer-logo span { color: var(--primary-accent); }
+
+        .footer-desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            max-width: 300px;
+        }
+
+        .footer-title {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+        .footer-links a:hover { color: var(--primary-accent); }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: var(--transition-smooth);
+        }
+
+        .social-icons a:hover {
+            background: var(--primary-accent);
+            color: var(--bg-color);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 1024px) {
+            .hero-content { padding-top: 100px; }
+            .hero-text p { margin: 0 auto 40px; max-width: 100%; }
+            .hero-buttons { justify-content: center; }
+            
+            .experience-grid { grid-template-columns: 1fr; text-align: center;}
+            .exp-text .line { margin: 0 auto 30px; }
+            .exp-image img { height: 400px; }
+
+            .collection-grid { grid-template-columns: repeat(2, 1fr); }
+            .features-grid { grid-template-columns: 1fr; }
+            .contact-showcase { flex-direction: column; }
+            .contact-left { width: 100%; min-height: 400px; }
+            .contact-right { width: 100%; padding: 40px 30px; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; } /* Simplified for mobile */
+            .heading-lg { font-size: 2.5rem; }
+            .bs-grid { flex-direction: column; }
+            .bs-card.center-card { transform: scale(1); }
+            
+            .modal-content { grid-template-columns: 1fr; max-height: 85vh; }
+            .modal-img-sec { padding: 20px; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.05); }
+            .modal-img-sec img { max-height: 250px; }
+            .modal-info-sec { padding: 20px; }
+            
+            .footer-grid { grid-template-columns: 1fr; text-align: center; }
+            .footer-desc { margin: 0 auto; }
+            .social-icons { justify-content: center; }
+        }
+
+        @media (max-width: 480px) {
+            .collection-grid { grid-template-columns: 1fr; }
+            .hero-buttons { flex-direction: column; }
+            .hero-bottle { width: 80%; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Loading Animation -->
+    <div id="loader">
+        <div class="loader-logo">PARFUMEUIZ</div>
+        <div class="loader-bar">
+            <div class="loader-progress"></div>
+        </div>
+    </div>
+
+    <!-- Scroll Progress -->
+    <div id="scroll-progress"></div>
+
+    <!-- Custom Cursor -->
+    <div id="cursor-glow"></div>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="container nav-container">
+            <a href="#" class="logo">PARFUMEUIZ<span>.</span></a>
+            <nav class="nav-links">
+                <a href="#beranda">Beranda</a>
+                <a href="#koleksi">Koleksi</a>
+                <a href="#tentang">Tentang</a>
+                <a href="#kontak">Kontak</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="beranda">
+        <div class="hero-smoke"></div>
+        <canvas id="particles"></canvas>
+        
+        <div class="container hero-content">
+            <div class="hero-text fade-up">
+                <h1 class="heading-lg">Temukan Aroma<br>Yang Mencerminkan Dirimu</h1>
+                <p>Parfum premium pilihan dengan karakter elegan, tahan lama, dan memberikan kesan mewah dalam setiap langkah. Eksklusif hanya untuk Anda.</p>
+                <div class="hero-buttons">
+                    <a href="#koleksi" class="btn btn-primary">Lihat Koleksi</a>
+                    <a href="#tentang" class="btn btn-outline">Tentang Kami</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <div class="mouse"><div class="wheel"></div></div>
+            <span style="font-size: 0.8rem; letter-spacing: 2px; color: var(--text-secondary);">SCROLL</span>
+        </div>
+    </section>
+
+    <!-- Mengapa Memilih Kami -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card fade-up">
+                    <div class="feature-icon"><i class="fi fi-rr-gem"></i></div>
+                    <h3>Aroma Premium</h3>
+                    <p>Menggunakan bahan baku esensial oil berkualitas tinggi yang diimpor langsung dari Grasse, Prancis.</p>
+                </div>
+                <div class="feature-card fade-up" style="transition-delay: 0.2s;">
+                    <div class="feature-icon"><i class="fi fi-rr-shipping-fast"></i></div>
+                    <h3>Pengiriman Cepat</h3>
+                    <p>Dikirim dengan aman menggunakan kemasan eksklusif yang melindungi botol dari guncangan.</p>
+                </div>
+                <div class="feature-card fade-up" style="transition-delay: 0.4s;">
+                    <div class="feature-icon"><i class="fi fi-rr-hand-holding-heart"></i></div>
+                    <h3>Tahan Lama</h3>
+                    <p>Formulasi Extrait de Parfum memastikan wangi menempel di kulit dan pakaian Anda hingga 12 jam.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand Experience -->
+    <section class="section-padding" id="tentang">
+        <div class="container experience-grid">
+            <div class="exp-image fade-up">
+                <img src="https://cdn.bangjeje.dev/logo%20cdn.svg" alt="Brand Experience">
+            </div>
+            <div class="exp-text fade-up" style="transition-delay: 0.2s;">
+                <div class="line"></div>
+                <h2 class="heading-md">Lebih Dari<br>Sekadar Wangi</h2>
+                <p>Parfum bukan hanya aroma. Ia adalah identitas, kenangan, dan kesan pertama yang akan selalu diingat. Parfumeuiz diracik oleh perfumer handal untuk menciptakan harmoni yang sempurna.</p>
+                <p>Setiap tetes adalah mahakarya, dirancang untuk individu modern yang menghargai kemewahan dan elegansi dalam kesederhanaan.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Koleksi Unggulan -->
+    <section class="section-padding" id="koleksi">
+        <div class="container">
+            <div class="text-center fade-up">
+                <h2 class="heading-md">Koleksi Pilihan</h2>
+                <p class="subtitle">Temukan aroma terbaik untuk menemani setiap momen spesial Anda.</p>
+            </div>
+
+            <div class="collection-grid" id="product-grid">
+                <!-- Products will be injected by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Best Seller -->
+    <section class="section-padding best-seller-sec">
+        <div class="container">
+            <div class="text-center fade-up">
+                <h2 class="heading-md text-accent">Hall of Fame</h2>
+                <p class="subtitle">Parfum paling dicari oleh pelanggan setia kami.</p>
+            </div>
+
+            <div class="bs-grid fade-up">
+                <div class="bs-card">
+                    <div class="bs-img-wrapper">
+                        <img src="https://cdn.bangjeje.dev/logo%20cdn.svg" alt="Perfume 1" style="mix-blend-mode: lighten;">
+                    </div>
+                    <div class="bs-info">
+                        <h3>Midnight Velvet</h3>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0;">Woody Spicy</p>
+                    </div>
+                </div>
+                <div class="bs-card center-card">
+                    <div class="bs-badge">BEST SELLER</div>
+                    <div class="bs-img-wrapper">
+                        <img src="https://cdn.bangjeje.dev/logo%20cdn.svg" alt="Perfume 2" style="mix-blend-mode: lighten;">
+                    </div>
+                    <div class="bs-info">
+                        <h3 class="text-accent">Aura Noire</h3>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0;">Amber Floral</p>
+                    </div>
+                </div>
+                <div class="bs-card">
+                    <div class="bs-img-wrapper">
+                        <img src="https://cdn.bangjeje.dev/logo%20cdn.svg" alt="Perfume 3" style="mix-blend-mode: lighten;">
+                    </div>
+                    <div class="bs-info">
+                        <h3>Blanc Crystal</h3>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0;">Citrus Fresh</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimoni -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="text-center fade-up">
+                <h2 class="heading-md">Kata Mereka</h2>
+            </div>
+            
+            <div class="testi-slider fade-up">
+                <div class="testi-track" id="testi-track">
+                    <!-- SET 1 -->
+                    <div class="testi-card">
+                        <div class="stars">★★★★★</div>
+                        <p class="testi-text">"Aromanya benar-benar mewah! Mirip dengan brand desainer seharga jutaan, tapi ini jauh lebih terjangkau. Ketahanannya luar biasa seharian penuh."</p>
+                        <div class="user-info">
+                            <img src="https://cdn.bangjeje.dev/logo%20cdn.svg" alt="User" class="user-avatar">
+                            <div>
+                                <div class="user-name">Amanda R.</div>
+                                <div class="user-role">Karyawan Swasta</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testi-card">
+                        <div class="stars">★★★★★</div>
+                        <p class="testi-text">"Packagingnya sangat niat dan premium. Waktu unboxing rasanya seperti buka kado mahal. Varian Aura Noire jadi favorit saya sekarang."</p>
+                        <div class="user-info">
+                            <img src="https://cdn.bangjeje.dev/logo%20cdn.svg" alt="User" class="user-avatar">
+                            <div>
+                                <div class="user-name">Kevin S.</div>
+                                <div class="user-role">Pengusaha</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testi-card">
+                        <div class="stars">★★★★★</div>
+                        <p class="testi-text">"Blind buy yang sangat sukses. Wanginya elegan, tidak pasaran, dan ninggalin jejak (sillage) yang enak banget. Adminnya juga ramah."</p>
+                        <div class="user-info">
+                            <img src="https://cdn.bangjeje.dev/logo%20cdn.svg" alt="User" class="user-avatar">
+                            <div>
+                                <div class="user-name">Sarah M.</div>
+                                <div class="user-role">Mahasiswa</div>
+                            </div>
+                        </div>
+                    </div>
+                     <div class="testi-card">
+                        <div class="stars">★★★★★</div>
+                        <p class="testi-text">"Ini pembelian ketiga saya. Teman-teman kantor sering tanya pakai parfum apa. Highly recommended buat yang cari parfum signature."</p>
+                        <div class="user-info">
+                            <img src="https://cdn.bangjeje.dev/logo%20cdn.svg" alt="User" class="user-avatar">
+                            <div>
+                                <div class="user-name">Reza P.</div>
+                                <div class="user-role">Arsitek</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- SET 2 (Duplikat agar Marquee berjalan tanpa jeda kosong) -->
+                    <div class="testi-card">
+                        <div class="stars">★★★★★</div>
+                        <p class="testi-text">"Aromanya benar-benar mewah! Mirip dengan brand desainer seharga jutaan, tapi ini jauh lebih terjangkau. Ketahanannya luar biasa seharian penuh."</p>
+                        <div class="user-info">
+                            <img src="https://cdn.bangjeje.dev/logo%20cdn.svg" alt="User" class="user-avatar">
+                            <div>
+                                <div class="user-name">Amanda R.</div>
+                                <div class="user-role">Karyawan Swasta</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testi-card">
+                        <div class="stars">★★★★★</div>
+                        <p class="testi-text">"Packagingnya sangat niat dan premium. Waktu unboxing rasanya seperti buka kado mahal. Varian Aura Noire jadi favorit saya sekarang."</p>
+                        <div class="user-info">
+                            <img src="https://cdn.bangjeje.dev/logo%20cdn.svg" alt="User" class="user-avatar">
+                            <div>
+                                <div class="user-name">Kevin S.</div>
+                                <div class="user-role">Pengusaha</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testi-card">
+                        <div class="stars">★★★★★</div>
+                        <p class="testi-text">"Blind buy yang sangat sukses. Wanginya elegan, tidak pasaran, dan ninggalin jejak (sillage) yang enak banget. Adminnya juga ramah."</p>
+                        <div class="user-info">
+                            <img src="https://cdn.bangjeje.dev/logo%20cdn.svg" alt="User" class="user-avatar">
+                            <div>
+                                <div class="user-name">Sarah M.</div>
+                                <div class="user-role">Mahasiswa</div>
+                            </div>
+                        </div>
+                    </div>
+                     <div class="testi-card">
+                        <div class="stars">★★★★★</div>
+                        <p class="testi-text">"Ini pembelian ketiga saya. Teman-teman kantor sering tanya pakai parfum apa. Highly recommended buat yang cari parfum signature."</p>
+                        <div class="user-info">
+                            <img src="https://cdn.bangjeje.dev/logo%20cdn.svg" alt="User" class="user-avatar">
+                            <div>
+                                <div class="user-name">Reza P.</div>
+                                <div class="user-role">Arsitek</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section-padding" id="faq">
+        <div class="container">
+            <div class="text-center fade-up">
+                <h2 class="heading-md">Pertanyaan Umum</h2>
+                <p class="subtitle">Informasi yang mungkin Anda butuhkan sebelum membeli.</p>
+            </div>
+
+            <div class="faq-container fade-up">
+                <div class="faq-item">
+                    <div class="faq-question">Berapa lama wangi parfum ini bertahan? <div class="faq-icon"></div></div>
+                    <div class="faq-answer">
+                        <p>Parfum kami diformulasikan sebagai Extrait de Parfum dengan konsentrasi tinggi. Di kulit bisa bertahan 8-12 jam, sedangkan di pakaian bisa menempel hingga berhari-hari tergantung aktivitas Anda.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Apakah aman untuk kulit sensitif? <div class="faq-icon"></div></div>
+                    <div class="faq-answer">
+                        <p>Ya, kami menggunakan bahan cosmetic-grade yang aman. Namun, jika Anda memiliki riwayat alergi yang parah, kami menyarankan untuk menyemprotkan pada pakaian saja.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Apakah barang akan aman saat pengiriman? <div class="faq-icon"></div></div>
+                    <div class="faq-answer">
+                        <p>Pasti. Kami mempacking setiap botol dengan box hard-cover berlapis bubble wrap tebal. Jika barang pecah saat sampai, kami berikan garansi ganti baru 100% (dengan video unboxing).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-sec fade-up">
+        <div class="container">
+            <h2 class="heading-md">Saatnya Menemukan<br>Aroma Terbaikmu</h2>
+            <br>
+            <a href="#koleksi" class="btn btn-primary" style="font-size: 1.2rem; padding: 18px 40px; box-shadow: 0 0 30px var(--shadow-accent);">Belanja Sekarang</a>
+        </div>
+    </section>
+
+    <!-- Kontak -->
+    <section class="section-padding" id="kontak">
+        <div class="container">
+            <div class="text-center fade-up">
+                <h2 class="heading-md">Hubungi Kami</h2>
+                <p class="subtitle">Kunjungi butik eksklusif kami atau kirimkan pesan untuk konsultasi mengenai *signature scent* Anda.</p>
+            </div>
+
+            <div class="contact-showcase fade-up">
+                <!-- Kiri: Info & Map Gabungan -->
+                <div class="contact-left">
+                    <!-- Embed Google Maps Area Senopati -->
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.2719237976217!2d106.805820314769!3d-6.227836995491959!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f15053704257%3A0xc3f10116e0c65d9!2sSenopati%2C%20Kebayoran%20Baru%2C%20South%20Jakarta%20City%2C%20Jakarta!5e0!3m2!1sen!2sid!4v1680000000000!5m2!1sen!2sid" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    
+                    <div class="contact-floating-info">
+                        <div class="contact-item">
+                            <div class="contact-icon">📍</div>
+                            <div class="contact-text">
+                                <h4>Butik Parfumeuiz</h4>
+                                <p>Jl. Senopati No. 88, Kebayoran Baru<br>Jakarta Selatan</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">📞</div>
+                            <div class="contact-text">
+                                <h4>Kontak Layanan</h4>
+                                <p>WA: +62 812 3456 7890<br>hello@parfumeuiz.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">🕰️</div>
+                            <div class="contact-text">
+                                <h4>Jam Operasional</h4>
+                                <p>Senin - Minggu: 10:00 - 21:00 WIB<br><span style="color: var(--primary-accent);">*Tersedia Valet Parking</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kanan: Form Elegan -->
+                <div class="contact-right">
+                    <h3 style="font-size: 1.8rem; margin-bottom: 10px; color: var(--text-main); font-weight: 600;">Kirim Pesan</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 40px; font-size: 0.95rem;">Tim konsultan kami akan membalas pesan Anda dalam kurun waktu 24 jam.</p>
+                    
+                    <form class="contact-form-luxury" onsubmit="event.preventDefault(); document.getElementById('contact-success').style.display='block'; this.reset(); setTimeout(()=>document.getElementById('contact-success').style.display='none', 5000);">
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder=" " required>
+                            <label class="form-label">Nama Lengkap</label>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" class="form-control" placeholder=" " required>
+                            <label class="form-label">Alamat Email</label>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder=" " required>
+                            <label class="form-label">Subjek</label>
+                        </div>
+                        <div class="form-group">
+                            <textarea class="form-control" placeholder=" " required></textarea>
+                            <label class="form-label">Pesan Anda</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.1rem; padding: 15px; margin-top: 10px;">Kirim Pesan</button>
+                        
+                        <div id="contact-success" style="display: none; margin-top: 20px; padding: 15px; background: rgba(255,255,0,0.05); border: 1px solid rgba(255,255,0,0.2); color: var(--primary-accent); font-size: 0.9rem; border-radius: 4px; text-align: center;">
+                            Pesan Anda berhasil dikirim. Terima kasih telah menghubungi Parfumeuiz.
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="#" class="footer-logo">PARFUMEUIZ<span>.</span></a>
+                    <p class="footer-desc">Menghadirkan pengalaman wewangian kelas dunia yang elegan, mewah, dan tak terlupakan untuk pribadi yang istimewa.</p>
+                </div>
+                <div>
+                    <h4 class="footer-title">Tautan Cepat</h4>
+                    <ul class="footer-links">
+                        <li><a href="#beranda">Beranda</a></li>
+                        <li><a href="#koleksi">Koleksi</a></li>
+                        <li><a href="#tentang">Tentang Kami</a></li>
+                        <li><a href="#kontak">Kontak</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Beli di</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Shopee</a></li>
+                        <li><a href="#">Tokopedia</a></li>
+                        <li><a href="#">WhatsApp</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Hubungi Kami</h4>
+                    <ul class="footer-links">
+                        <li><a href="mailto:hello@parfumeuiz.com">hello@parfumeuiz.com</a></li>
+                        <li><a href="#">+62 812 3456 7890</a></li>
+                    </ul>
+                    <div class="social-icons">
+                        <a href="#" title="Instagram">
+                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                        </a>
+                        <a href="#" title="Tiktok">
+                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1.04-.1z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2026 PARFUMEUIZ. All rights reserved. Designed with Elegance.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Popup Modal -->
+    <div class="modal-overlay" id="productModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeModal">&times;</button>
+            <div class="modal-img-sec">
+                <img src="" alt="Product" id="m-img">
+            </div>
+            <div class="modal-info-sec">
+                <h2 class="m-title" id="m-title">Nama Parfum</h2>
+                <p class="m-desc" id="m-desc">Deskripsi parfum.</p>
+                
+                <div class="m-notes">
+                    <div class="note-item">
+                        <span class="note-label">Top Notes:</span>
+                        <span class="note-val" id="m-top"></span>
+                    </div>
+                    <div class="note-item">
+                        <span class="note-label">Mid Notes:</span>
+                        <span class="note-val" id="m-mid"></span>
+                    </div>
+                    <div class="note-item">
+                        <span class="note-label">Base Notes:</span>
+                        <span class="note-val" id="m-base"></span>
+                    </div>
+                </div>
+
+                <div class="m-price" id="m-price">Rp 0</div>
+
+                <div class="divider"></div>
+                
+                <p class="marketplace-title">Pilih Marketplace Favorit Anda</p>
+                <div class="mp-buttons">
+                    <a href="#" class="btn-mp btn-shopee">
+                        <svg viewBox="0 0 24 24"><path d="M16.2 6.6l-1.3-3.6c-.2-.5-.8-.7-1.3-.4L12 3.5 10.4 2.6c-.5-.3-1.1-.1-1.3.4L7.8 6.6H3c-.6 0-1 .4-1 1v12c0 .6.4 1 1 1h18c.6 0 1-.4 1-1v-12c0-.6-.4-1-1-1h-4.8zm-4.2-2.1l1.1.6.8 2.3h-3.8l.8-2.3 1.1-.6zM8 11.5c0-.8.7-1.5 1.5-1.5s1.5.7 1.5 1.5-.7 1.5-1.5 1.5S8 12.3 8 11.5zm6.5 0c0-.8.7-1.5 1.5-1.5s1.5.7 1.5 1.5-.7 1.5-1.5 1.5-1.5-.7-1.5-1.5z"/></svg>
+                        <div class="mp-text">
+                            <span class="mp-title">Beli di Shopee</span>
+                            <span class="mp-sub">Transaksi Aman & Gratis Ongkir</span>
+                        </div>
+                    </a>
+                    <a href="#" class="btn-mp btn-tokped">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15h-2v-2h2v2zm0-4h-2V7h2v6zm4 4h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+                        <div class="mp-text">
+                            <span class="mp-title">Beli di Tokopedia</span>
+                            <span class="mp-sub">Official Store Bergaransi</span>
+                        </div>
+                    </a>
+                    <a href="#" class="btn-mp btn-wa">
+                        <svg viewBox="0 0 24 24"><path d="M17.47 16.03c-.27-.14-1.6-.79-1.85-.88-.25-.09-.43-.14-.62.14-.19.28-.7 .88-.86 1.06-.16.18-.32.21-.59.07-.27-.14-1.14-.42-2.17-1.34-.8-.71-1.34-1.59-1.5-1.87-.16-.28-.02-.43.12-.57.13-.13.27-.32.41-.48.14-.16.19-.28.28-.46.09-.18.05-.34-.02-.48-.07-.14-.62-1.5-.85-2.05-.22-.54-.45-.47-.62-.48-.16-.01-.34-.01-.52-.01-.18 0-.48.07-.73.34-.25.27-.96.94-.96 2.29s.99 2.66 1.13 2.85c.14.19 1.94 2.96 4.7 4.12 2.26.95 3.03 1 4.1.84 1.25-.19 3.86-1.58 4.41-3.11.55-1.53.55-2.85.39-3.12-.16-.27-.59-.43-.86-.57zM12 21.82c-1.63 0-3.23-.44-4.63-1.26l-.33-.2-3.44.9 1-3.36-.21-.35C3.54 16.1 3 14.1 3 12c0-5.42 4.42-9.83 9.85-9.83s9.85 4.41 9.85 9.83-4.41 9.82-9.7 9.82zm0-21.5C6.48.32 2 4.8 2 10.32c0 1.76.46 3.48 1.34 5l-1.34 4.68 4.78-1.25c1.47.81 3.14 1.25 4.87 1.25 5.52 0 10-4.48 10-10C22 4.8 17.52.32 12 .32z"/></svg>
+                        <div class="mp-text">
+                            <span class="mp-title">Chat Admin (WA)</span>
+                            <span class="mp-sub">Konsultasi Sebelum Membeli</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // --- 1. Loading Screen & Init ---
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                    // Trigger initial reveal
+                    revealElements();
+                }, 500);
+            }, 1500); // Fake loading time for premium feel
+        });
+
+        // --- 2. Custom Cursor Glow ---
+        const cursor = document.getElementById('cursor-glow');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // --- 3. Scroll Progress & Header Change ---
+        const header = document.getElementById('header');
+        const progressBar = document.getElementById('scroll-progress');
+        
+        window.addEventListener('scroll', () => {
+            // Header glassmorphism
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+
+            // Scroll Progress
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            progressBar.style.width = scrolled + "%";
+            
+            revealElements();
+        });
+
+        // --- 4. Scroll Reveal Animation ---
+        const revealElements = () => {
+            const elements = document.querySelectorAll('.fade-up:not(.visible)');
+            const windowHeight = window.innerHeight;
+            
+            elements.forEach(el => {
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 100) {
+                    el.classList.add('visible');
+                }
+            });
+        };
+
+        // --- 5. Mouse Parallax for Hero Background (Penyesuaian tanpa botol) ---
+        const heroSec = document.querySelector('.hero');
+        const heroSmoke = document.querySelector('.hero-smoke');
+        
+        heroSec.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth - 0.5) * 20; 
+            const y = (e.clientY / window.innerHeight - 0.5) * 20;
+            if(heroSmoke) heroSmoke.style.transform = `translate(${x}px, ${y}px)`;
+        });
+        heroSec.addEventListener('mouseleave', () => {
+            if(heroSmoke) heroSmoke.style.transform = `translate(0px, 0px)`;
+        });
+
+        // --- 6. Hero Particles (Canvas) ---
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+        let particlesArray = [];
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedY = Math.random() * -0.5 - 0.1;
+                this.opacity = Math.random() * 0.5 + 0.1;
+            }
+            update() {
+                this.y += this.speedY;
+                if (this.y < 0) {
+                    this.y = canvas.height;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+            draw() {
+                ctx.fillStyle = `rgba(255, 255, 0, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < 50; i++) {
+            particlesArray.push(new Particle());
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+                particlesArray[i].draw();
+            }
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // --- 7. Product Data & Injection ---
+        const products = [
+            {
+                id: 1,
+                name: "Aura Noire",
+                category: "Amber Floral",
+                rating: "★★★★★ (4.9)",
+                price: "Rp 450.000",
+                img: "https://cdn.bangjeje.dev/logo%20cdn.svg",
+                desc: "Wangi malam yang elegan, memadukan kehangatan amber dengan kelembutan floral. Cocok untuk acara formal atau kencan romantis.",
+                top: "Bergamot, Blackcurrant",
+                mid: "Jasmine, Rose, Orchid",
+                base: "Vanilla, Amber, Patchouli"
+            },
+            {
+                id: 2,
+                name: "Blanc Crystal",
+                category: "Citrus Fresh",
+                rating: "★★★★★ (4.8)",
+                price: "Rp 380.000",
+                img: "https://cdn.bangjeje.dev/logo%20cdn.svg",
+                desc: "Kesegaran absolut dari citrus dan aquatic notes. Pilihan sempurna untuk penggunaan sehari-hari di cuaca tropis.",
+                top: "Lemon, Mandarin, Sea Notes",
+                mid: "Neroli, Jasmine",
+                base: "White Musk, Cedarwood"
+            },
+            {
+                id: 3,
+                name: "Midnight Velvet",
+                category: "Woody Spicy",
+                rating: "★★★★★ (4.9)",
+                price: "Rp 420.000",
+                img: "https://cdn.bangjeje.dev/logo%20cdn.svg",
+                desc: "Karakter maskulin dan misterius. Sentuhan rempah yang kaya dipadukan dengan kayu eksotis.",
+                top: "Black Pepper, Cardamom",
+                mid: "Nutmeg, Lavender",
+                base: "Sandalwood, Vetiver, Tonka Bean"
+            },
+            {
+                id: 4,
+                name: "Rouge Elixir",
+                category: "Sweet Gourmand",
+                rating: "★★★★☆ (4.7)",
+                price: "Rp 400.000",
+                img: "https://cdn.bangjeje.dev/logo%20cdn.svg",
+                desc: "Manis, adiktif, dan menggoda. Aroma gourmand yang membuat siapa saja ingin berada di dekat Anda.",
+                top: "Almond, Cherry",
+                mid: "Rose, Praline",
+                base: "Vanilla, Caramel, Musk"
+            }
+        ];
+
+        const productGrid = document.getElementById('product-grid');
+        
+        products.forEach((prod, index) => {
+            const delay = index * 0.1;
+            const card = document.createElement('div');
+            card.className = `product-card fade-up`;
+            card.style.transitionDelay = `${delay}s`;
+            
+            card.innerHTML = `
+                <div class="product-img-wrapper">
+                    <img src="${prod.img}" alt="${prod.name}" style="mix-blend-mode: lighten;">
+                </div>
+                <div class="product-info">
+                    <div class="p-cat">${prod.category}</div>
+                    <div class="p-name">${prod.name}</div>
+                    <div class="p-rating">${prod.rating}</div>
+                    <div class="p-price">${prod.price}</div>
+                    <button class="btn-card" onclick='openModal(${JSON.stringify(prod)})'>Lihat Detail</button>
+                </div>
+            `;
+            productGrid.appendChild(card);
+        });
+
+        // --- 8. Popup Modal Logic ---
+        const modal = document.getElementById('productModal');
+        const btnClose = document.getElementById('closeModal');
+
+        function openModal(prod) {
+            document.getElementById('m-img').src = prod.img;
+            document.getElementById('m-title').innerText = prod.name;
+            document.getElementById('m-desc').innerText = prod.desc;
+            document.getElementById('m-top').innerText = prod.top;
+            document.getElementById('m-mid').innerText = prod.mid;
+            document.getElementById('m-base').innerText = prod.base;
+            document.getElementById('m-price').innerText = prod.price;
+
+            modal.classList.add('active');
+            document.body.classList.add('modal-open');
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+            document.body.classList.remove('modal-open');
+        }
+
+        btnClose.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        // --- 9. FAQ Accordion ---
+        const faqs = document.querySelectorAll('.faq-item');
+        
+        faqs.forEach(faq => {
+            const question = faq.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                // Close others
+                faqs.forEach(item => {
+                    if (item !== faq) {
+                        item.classList.remove('active');
+                        item.querySelector('.faq-answer').style.maxHeight = null;
+                    }
+                });
+
+                faq.classList.toggle('active');
+                const answer = faq.querySelector('.faq-answer');
+                if (faq.classList.contains('active')) {
+                    answer.style.maxHeight = answer.scrollHeight + "px";
+                } else {
+                    answer.style.maxHeight = null;
+                }
+            });
+        });
+
+    </script>
+</body>
+</html>
